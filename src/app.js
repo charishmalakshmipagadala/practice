@@ -3,6 +3,8 @@
 import express from 'express';
 import cors from 'cors';
 import { logger } from './middleware/logger.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { NotFoundError } from './error.js';
 import todosRouter from './routes/todos.routes.js';
 
 const app = express();
@@ -20,9 +22,12 @@ app.get('/health', (req, res) => {
 });
 app.use('/todos', todosRouter);
 
-// 404 for anything no route above handled. Must stay last.
-app.use((req, res) => {
-  res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found` });
+// 404 for anything no route above handled.
+app.use((req) => {
+  throw new NotFoundError(`Route ${req.method} ${req.originalUrl} not found`);
 });
+
+// Turns every thrown error into a JSON response. Must be registered last.
+app.use(errorHandler);
 
 export default app;

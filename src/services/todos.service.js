@@ -1,3 +1,5 @@
+import { NotFoundError } from '../error.js';
+
 // Our "database" for now: an array of todo objects.
 let todos = [
   { id: 1, title: 'Learn Node', done: false },
@@ -22,7 +24,7 @@ export async function getTodoById(id) {
   const todo = all.find((t) => t.id === id);
 
   if (!todo) {
-    throw new Error('Todo not found'); // throw, so the caller's catch runs
+    throw new NotFoundError('Todo not found'); // the error handler turns this into a 404
   }
   return todo;
 }

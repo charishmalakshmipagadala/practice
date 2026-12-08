@@ -43,12 +43,12 @@ Running project: a **Todo API**, which grows a little in every phase.
 - [x] 404 handler for unknown routes
 
 ## Phase 5 — Validation & errors
-- [ ] Validate `req.body` / `req.params` with `zod`
-- [ ] Reusable `validate(schema)` middleware
-- [ ] Central error-handling middleware `(err, req, res, next)`
-- [ ] Custom error class (`AppError` with a status code)
-- [ ] How Express 5 catches errors thrown in async routes
-- [ ] Consistent error response shape: `{ error: { message, details } }`
+- [x] Validate `req.body` / `req.params` with `zod`
+- [x] Reusable `validate(schema)` middleware
+- [x] Central error-handling middleware `(err, req, res, next)`
+- [x] Custom error class (`AppError` with a status code)
+- [x] How Express 5 catches errors thrown in async routes
+- [x] Consistent error response shape: `{ error: { message, details } }`
 
 ## Phase 6 — Database
 - [ ] Postgres basics: create a `todos` table
