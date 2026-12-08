@@ -37,10 +37,10 @@ Running project: a **Todo API**, which grows a little in every phase.
 - [x] Third-party: `cors`, `morgan`
 
 ## Phase 4 — Project structure
-- [ ] `express.Router()` — move todo routes into `routes/todos.js`
-- [ ] Split into routes → controllers → services
-- [ ] Separate `app.js` (the app) from `server.js` (listen) — needed for testing
-- [ ] 404 handler for unknown routes
+- [x] `express.Router()` — move todo routes into `routes/todos.js`
+- [x] Split into routes → controllers → services
+- [x] Separate `app.js` (the app) from `server.js` (listen) — needed for testing
+- [x] 404 handler for unknown routes
 
 ## Phase 5 — Validation & errors
 - [ ] Validate `req.body` / `req.params` with `zod`
