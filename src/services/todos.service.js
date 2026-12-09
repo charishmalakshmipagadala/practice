@@ -1,53 +1,60 @@
+// Data access for todos, backed by PostgreSQL.
+// Takes plain values, returns plain objects, throws NotFoundError. Never sees req/res.
+import { pool } from '../db/pool.js';
 import { NotFoundError } from '../error.js';
 
-// Our "database" for now: an array of todo objects.
-let todos = [
-  { id: 1, title: 'Learn Node', done: false },
-  { id: 2, title: 'Build an API', done: false },
-];
+// Columns every query returns, with created_at renamed to camelCase for JS.
+const COLUMNS = 'id, title, done, created_at AS "createdAt"';
 
-// Never reused, even after a delete, so every id stays unique.
-let nextId = 3;
-
-// Simulates a slow database call: waits `ms` milliseconds.
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-export async function getTodos() {
-  await delay(500);
-  return todos;
+// filters: { done?: boolean, search?: string, limit: number, offset: number }
+export async function getTodos({ done, search, limit = 20, offset = 0 } = {}) {
+  const { rows } = await pool.query(
+    `SELECT ${COLUMNS}
+       FROM todos
+      WHERE ($1::boolean IS NULL OR done = $1)
+        AND ($2::text IS NULL OR title ILIKE $2)
+      ORDER BY id
+      LIMIT $3 OFFSET $4`,
+    [done ?? null, search ? `%${search}%` : null, limit, offset],
+  );
+  return rows;
 }
 
 export async function getTodoById(id) {
-  const all = await getTodos();
-  const todo = all.find((t) => t.id === id);
-
-  if (!todo) {
-    throw new NotFoundError('Todo not found'); // the error handler turns this into a 404
+  const { rows } = await pool.query(`SELECT ${COLUMNS} FROM todos WHERE id = $1`, [id]);
+  if (rows.length === 0) {
+    throw new NotFoundError('Todo not found');
   }
-  return todo;
+  return rows[0];
 }
 
 export async function createTodo(title) {
-  const todo = {
-    id: nextId,
-    title: title,
-    done: false,
-  };
-  todos = [...todos, todo];
-  nextId = nextId + 1;
-  return todo;
+  const { rows } = await pool.query(
+    `INSERT INTO todos (title) VALUES ($1) RETURNING ${COLUMNS}`,
+    [title],
+  );
+  return rows[0];
 }
 
-// `fields` holds only what should change, e.g. { done: true }.
-export async function updateTodo(id, fields) {
-  const todo = await getTodoById(id); // throws if missing
-  Object.assign(todo, fields);        // changes the todo inside the array
-  return todo;
+// fields: { title?, done? }. Fields left out keep their current value (COALESCE).
+export async function updateTodo(id, { title, done }) {
+  const { rows } = await pool.query(
+    `UPDATE todos
+        SET title = COALESCE($2, title),
+            done  = COALESCE($3, done)
+      WHERE id = $1
+      RETURNING ${COLUMNS}`,
+    [id, title ?? null, done ?? null],
+  );
+  if (rows.length === 0) {
+    throw new NotFoundError('Todo not found');
+  }
+  return rows[0];
 }
 
 export async function deleteTodo(id) {
-  await getTodoById(id); // throws if missing
-  todos = todos.filter((t) => t.id !== id);
+  const { rowCount } = await pool.query('DELETE FROM todos WHERE id = $1', [id]);
+  if (rowCount === 0) {
+    throw new NotFoundError('Todo not found');
+  }
 }

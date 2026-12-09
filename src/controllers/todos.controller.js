@@ -3,19 +3,9 @@
 // Errors thrown here (e.g. NotFoundError from the service) go straight to the error handler.
 import * as todoService from '../services/todos.service.js';
 
-// GET /todos?done=true&search=api
+// GET /todos?done=true&search=api&limit=10&offset=0
 export async function listTodos(req, res) {
-  const { done, search } = req.validated;
-  let todos = await todoService.getTodos();
-
-  if (done !== undefined) {
-    todos = todos.filter((t) => t.done === done);
-  }
-  if (search) {
-    const word = search.toLowerCase();
-    todos = todos.filter((t) => t.title.toLowerCase().includes(word));
-  }
-
+  const todos = await todoService.getTodos(req.validated); // filtering happens in SQL
   res.json(todos);
 }
 

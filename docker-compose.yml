@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: practice-db
+    environment:
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: todo
+      POSTGRES_DB: todos
+    ports:
+      - "5433:5432"          # your machine's 5433 → the container's 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when the container restarts
+
+volumes:
+  pgdata:

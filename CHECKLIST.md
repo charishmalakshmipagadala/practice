@@ -51,11 +51,11 @@ Running project: a **Todo API**, which grows a little in every phase.
 - [x] Consistent error response shape: `{ error: { message, details } }`
 
 ## Phase 6 — Database
-- [ ] Postgres basics: create a `todos` table
-- [ ] `pg` connection `Pool`
-- [ ] Parameterized queries (`$1`) — why they prevent SQL injection
-- [ ] Replace the in-memory array with the database
-- [ ] Pagination (`limit` / `offset`), filtering, sorting
+- [x] Postgres basics: create a `todos` table
+- [x] `pg` connection `Pool`
+- [x] Parameterized queries (`$1`) — why they prevent SQL injection
+- [x] Replace the in-memory array with the database
+- [x] Pagination (`limit` / `offset`), filtering, sorting
 
 ## Phase 7 — Authentication
 - [ ] `users` table + register endpoint, hash passwords with `bcrypt`
