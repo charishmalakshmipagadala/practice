@@ -58,10 +58,10 @@ Running project: a **Todo API**, which grows a little in every phase.
 - [x] Pagination (`limit` / `offset`), filtering, sorting
 
 ## Phase 7 — Authentication
-- [ ] `users` table + register endpoint, hash passwords with `bcrypt`
-- [ ] Login endpoint returning a JWT (`jsonwebtoken`)
-- [ ] `requireAuth` middleware → `req.user`
-- [ ] Each user sees only their own todos (authorization)
+- [x] `users` table + register endpoint, hash passwords with `bcrypt`
+- [x] Login endpoint returning a JWT (`jsonwebtoken`)
+- [x] `requireAuth` middleware → `req.user`
+- [x] Each user sees only their own todos (authorization)
 
 ## Phase 8 — Testing
 - [ ] `node:test` + `node:assert` basics

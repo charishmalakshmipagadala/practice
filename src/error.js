@@ -13,6 +13,20 @@ export class NotFoundError extends AppError {
   }
 }
 
+// 401: not logged in, or the token is missing, invalid or expired.
+export class UnauthorizedError extends AppError {
+  constructor(message = 'Unauthorized') {
+    super(message, 401);
+  }
+}
+
+// 409: the request clashes with existing data, e.g. an email that's already registered.
+export class ConflictError extends AppError {
+  constructor(message = 'Conflict') {
+    super(message, 409);
+  }
+}
+
 // 400 with a list of what was wrong, e.g. [{ field: 'title', message: '...' }]
 export class ValidationError extends AppError {
   constructor(details, message = 'Invalid request') {

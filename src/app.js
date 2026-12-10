@@ -5,6 +5,7 @@ import cors from 'cors';
 import { logger } from './middleware/logger.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { NotFoundError } from './error.js';
+import authRouter from './routes/auth.routes.js';
 import todosRouter from './routes/todos.routes.js';
 
 const app = express();
@@ -20,6 +21,7 @@ app.use(express.static('public'));  // serves public/index.html at GET /
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 });
+app.use('/auth', authRouter);
 app.use('/todos', todosRouter);
 
 // 404 for anything no route above handled.

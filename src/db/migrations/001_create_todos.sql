@@ -1,5 +1,4 @@
--- Database schema. Run with: npm run migrate
--- IF NOT EXISTS makes it safe to run more than once.
+-- IF NOT EXISTS: databases created before migrations existed already have this table.
 CREATE TABLE IF NOT EXISTS todos (
   id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   title      TEXT NOT NULL,
