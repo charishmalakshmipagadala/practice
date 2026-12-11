@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch --env-file=.env src/server.js",
-    "migrate": "node --env-file=.env src/db/migrate.js"
+    "migrate": "node --env-file=.env src/db/migrate.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
   },
   "repository": {
     "type": "git",
